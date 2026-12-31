@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Salary Manager</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <main>
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <h1 style="margin: 0;">💰 Monthly Salary Management Dashboard</h1>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a id="profileLink" href="profile.html" title="Edit Profile & Account Details"
+                    style="display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 8px; background: #233146; border: 1px solid #364966; border-radius: 999px; text-decoration: none; color: #f8fafc; font-weight: 600; font-size: 0.9rem; transition: transform 0.25s ease, border-color 0.25s ease;">
+                    <span id="navAvatar"
+                        style="width: 32px; height: 32px; border-radius: 50%; background: #2563eb; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; font-size: 0.95rem;">👤</span>
+                    <span id="userGreeting">Profile</span>
+                </a>
+                <button type="button" id="logoutBtn" style="background: #dc2626; padding: 7px 14px;">Logout</button>
+                <button type="button" id="deleteAccountBtn" style="background: #dc2626; padding: 7px 14px;">Delete
+                    Account</button>
+            </div>
+        </div>
+        <nav>
+            <label>Month <input type="month" id="month"></label>
+            <a id="addExpenseLink" href="../html/expense.html">+ Add Expense</a>
+            <a id="editBudgetLink" href="../html/budget.html">⚙️ Edit Monthly Budget</a>
+            <a id="accountsLink" href="../html/accounts.html">🏦 Account Balances</a>
+        </nav>
+        <div class="cards">
+            <article><small>Monthly salary</small><strong id="salaryCard">₹0</strong></article>
+            <article><small>Daily spending budget</small><strong id="budgetCard">₹0</strong></article>
+            <article><small>Daily expenses entered</small><strong id="spentCard">₹0</strong></article>
+            <article><small>Available balance</small><strong id="balanceCard">₹0</strong></article>
+            <article><small>Savings this month</small><strong id="monthlySavingsCard">₹0</strong></article>
+            <article><small>Overall savings</small><strong id="overallSavingsCard">₹0</strong></article>
+        </div>
+        <section>
+            <h2>📈 Visual Analytics</h2>
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: center;">
+                <div style="background: #14171d; padding: 16px; border-radius: 8px; border: 1px solid #2b3544;">
+                    <h3 style="margin-top: 0; font-size: 0.95rem; color: #94a3b8; text-align: center;">Category-Wise
+                        Spending (Monthly)</h3>
+                    <canvas id="categoryChart" height="230"></canvas>
+                </div>
+                <div style="background: #14171d; padding: 16px; border-radius: 8px; border: 1px solid #2b3544;">
+                    <h3 style="margin-top: 0; font-size: 0.95rem; color: #94a3b8; text-align: center;">Salary Allocation
+                        (Monthly)</h3>
+                    <canvas id="budgetChart" height="230"></canvas>
+                </div>
+                <div style="background: #14171d; padding: 16px; border-radius: 8px; border: 1px solid #2b3544;">
+                    <h3 style="margin-top: 0; font-size: 0.95rem; color: #94a3b8; text-align: center;">All-Time:
+                        Earnings vs Expenditure vs Savings</h3>
+                    <canvas id="overallVsChart" height="230"></canvas>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>🏦 Account Balances</h2>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cash</th>
+                            <th id="thBank1">Bank 1 (BOB)</th>
+                            <th id="thBank2">Bank 2 (SBI)</th>
+                            <th id="thBank3">Bank 3 (Airtel UPI)</th>
+                            <th>Total Funds</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="dashCash">₹0</td>
+                            <td id="dashBob">₹0</td>
+                            <td id="dashSbi">₹0</td>
+                            <td id="dashAirtel">₹0</td>
+                            <td id="dashTotalFunds" style="font-weight: 700; color: #22c55e;">₹0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>1. Daily Expense Tracker</h2>
+            <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 14px;">
+                <label>Filter by Date
+                    <input type="date" id="filterDate">
+                </label>
+                <label>Filter by Category
+                    <select id="filterCategory">
+                        <option value="ALL">All Categories</option>
+                        <option>Food</option>
+                        <option>Travel</option>
+                        <option>Groceries</option>
+                        <option>Shopping</option>
+                        <option>Bills</option>
+                        <option>Medical</option>
+                        <option>Entertainment</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+                <label>Filter by Paid From
+                    <select id="filterMode">
+                        <option value="ALL">All Payment Modes</option>
+                        <option value="CASH">Cash</option>
+                        <option value="BOB">Bank 1 (BOB)</option>
+                        <option value="SBI">Bank 2 (SBI)</option>
+                        <option value="AIRTEL_UPI">Bank 3 (Airtel UPI)</option>
+                    </select>
+                </label>
+                <button type="button" id="resetFilters"
+                    style="background: #243247; border: 1px solid #364966;">Reset</button>
+                <span id="filteredTotalBadge"
+                    style="padding: 8px 14px; background: #233146; border: 1px solid #30425d; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: #38bdf8;">Filtered
+                    Total: ₹0</span>
+                <button type="button" id="exportCsv" style="background: #16a34a;">📥 Export CSV</button>
+            </div>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Paid From</th>
+                            <th>Description</th>
+                            <th>Expense</th>
+                            <th>Balance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Budget Monitor</h2>
+            <p>Daily expense budget used <b id="percent">0%</b></p><progress id="progress" max="100"
+                value="0"></progress>
+            <p>Projected savings after spending: <strong id="projected">₹0</strong></p><small>Projected savings assumes
+                rent and home allocations are spent.</small>
+        </section>
+
+        <section>
+            <h2>📊 Category-Wise Spending</h2>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Total Spent</th>
+                            <th>Share of Spending</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoryRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="message" role="status"></p>
+    </main>
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

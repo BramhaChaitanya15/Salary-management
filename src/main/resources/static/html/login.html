@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Login / Register — Salary Manager</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <main style="max-width: 440px; margin-top: 40px;">
+        <h1>💰 Salary Manager</h1>
+
+        <div style="display: flex; gap: 10px; margin-bottom: 18px;">
+            <button type="button" id="showLoginBtn" style="flex: 1;">Login</button>
+            <button type="button" id="showRegisterBtn"
+                style="flex: 1; background: #243247; border: 1px solid #364966;">Register</button>
+        </div>
+
+        <section id="loginSection">
+            <h2>Sign In</h2>
+            <form id="loginForm" style="flex-direction: column; align-items: stretch;">
+                <label>Username <input id="loginUser" required autocomplete="username"></label>
+                <label>Password <input id="loginPass" type="password" required autocomplete="current-password"></label>
+                <button>Login</button>
+            </form>
+        </section>
+
+        <section id="registerSection" style="display: none;">
+            <h2>Create New Account</h2>
+            <form id="registerForm" style="flex-direction: column; align-items: stretch;">
+                <label>Display Name <input id="regName" placeholder="e.g., Bramha" required></label>
+                <label>Username <input id="regUser" minlength="3" placeholder="Min 3 characters" required
+                        autocomplete="username"></label>
+                <label>Password <input id="regPass" type="password" minlength="4" placeholder="Min 4 characters"
+                        required autocomplete="new-password"></label>
+                <button style="background: #16a34a;">Create Account & Login</button>
+            </form>
+        </section>
+
+        <p id="message" role="status"></p>
+    </main>
+    <script src="../js/login.js"></script>
+</body>
+
+</html>

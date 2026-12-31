@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Edit Monthly Budget — Salary Manager</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <main>
+        <h1>⚙️ Edit Monthly Budget</h1>
+        <p><a href="../html/index.html">← Back to Dashboard</a></p>
+        <label>Month <input type="month" id="month"></label>
+        <section>
+            <h2>Fixed Allocations</h2>
+            <div class="alloc">
+                <label>Salary ₹<input id="salary" type="number" min="0"></label>
+                <label>Rent ₹<input id="rent" type="number" min="0"></label>
+                <label>Home ₹<input id="home" type="number" min="0"></label>
+                <label>Savings target ₹<input id="savings" type="number" min="0"></label>
+            </div>
+            <button id="saveBudget">Save monthly budget</button>
+        </section>
+
+        <section>
+            <h2>Saved Monthly Budgets</h2>
+            <div class="tablewrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Salary</th>
+                            <th>Rent</th>
+                            <th>Home</th>
+                            <th>Savings Target</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="budgetRows"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <p id="message" role="status"></p>
+    </main>
+    <script src="../js/budget.js"></script>
+</body>
+
+</html>

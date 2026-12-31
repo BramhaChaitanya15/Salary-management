@@ -1,0 +1,420 @@
+* {
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #14171d;
+    color: #e6edf3;
+    padding: 24px 16px;
+}
+
+main {
+    max-width: 960px;
+    margin: 0 auto;
+    animation: fadeIn 0.7s ease-out;
+}
+
+h1 {
+    margin-top: 0;
+    font-size: 1.6rem;
+    animation: fadeSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: #cbd5e1;
+}
+
+/* Slower, Smooth Keyframe Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rowReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+    }
+    50% {
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.18);
+    }
+}
+
+/* Navigation Bar & Button Links with Sheen Sweep */
+nav {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+    animation: fadeSlideUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+nav a,
+main > p > a {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1px solid #3b82f6;
+    transition: background 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+nav a::after,
+main > p > a::after,
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+}
+
+nav a:hover::after,
+main > p > a:hover::after,
+button:hover::after {
+    left: 140%;
+}
+
+nav a:hover,
+main > p > a:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+
+nav a:active,
+main > p > a:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.15s;
+}
+
+/* Secondary style for Edit Monthly Budget, Accounts & Back links */
+#editBudgetLink,
+#accountsLink,
+main > p > a {
+    background: #243247;
+    border-color: #364966;
+    color: #e2e8f0;
+}
+
+#editBudgetLink:hover,
+#accountsLink:hover,
+main > p > a:hover {
+    background: #2f415c;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.55);
+}
+
+/* Dashboard Cards Grid with Slow Staggered Entrance & Hover Lift */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.cards article {
+    background: #233146;
+    border: 1px solid #30425d;
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease;
+}
+
+.cards article:nth-child(1) { animation-delay: 0.08s; }
+.cards article:nth-child(2) { animation-delay: 0.16s; }
+.cards article:nth-child(3) { animation-delay: 0.24s; }
+.cards article:nth-child(4) { animation-delay: 0.32s; }
+.cards article:nth-child(5) { animation-delay: 0.40s; }
+.cards article:nth-child(6) { animation-delay: 0.48s; }
+
+.cards article:hover {
+    transform: translateY(-5px);
+    background: #27374f;
+    border-color: #60a5fa;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+
+.cards small {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    transition: color 0.35s ease;
+}
+
+.cards article:hover small {
+    color: #cbd5e1;
+}
+
+.cards strong {
+    font-size: 1.45rem;
+    color: #f8fafc;
+    transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.cards article:hover strong {
+    transform: translateX(3px);
+}
+
+#balanceCard {
+    color: #22c55e;
+}
+
+/* Sections & Forms */
+section {
+    background: #1b222c;
+    border: 1px solid #2b3544;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+section:nth-of-type(1) { animation-delay: 0.25s; }
+section:nth-of-type(2) { animation-delay: 0.38s; }
+section:nth-of-type(3) { animation-delay: 0.50s; }
+section:nth-of-type(4) { animation-delay: 0.62s; }
+
+section:hover {
+    border-color: #3b4b63;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+form,
+.alloc {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    margin-bottom: 14px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+nav label {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    background: #1b222c;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #2b3544;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+nav label:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+input,
+select {
+    background: #11161d;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 0.92rem;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+input:hover,
+select:hover {
+    border-color: #475569;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    background: #151c26;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+button {
+    position: relative;
+    overflow: hidden;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.35s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+button:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 0.15s;
+}
+
+#filteredTotalBadge {
+    animation: softGlow 4s ease-in-out infinite;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+#filteredTotalBadge:hover {
+    transform: translateY(-2px);
+    border-color: #38bdf8;
+}
+
+/* Tables & Smooth Row Transitions */
+.tablewrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid #2b3544;
+    font-size: 0.9rem;
+}
+
+th {
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+tbody tr {
+    animation: rowReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+tbody tr:hover {
+    background-color: rgba(59, 130, 246, 0.1);
+}
+
+td button {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+    background: #dc2626;
+}
+
+td button:hover {
+    background: #b91c1c;
+    box-shadow: 0 5px 14px rgba(220, 38, 38, 0.35);
+}
+
+/* Slow, Smooth Animated Progress Bar */
+progress {
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 6px 0 12px;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background: #11161d;
+    border-radius: 6px;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 6px;
+    transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #2563eb, #38bdf8);
+    border-radius: 6px;
+}
+
+/* Status Message */
+#message:not(:empty) {
+    color: #38bdf8;
+    font-weight: 500;
+    animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
